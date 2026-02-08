@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day ❤️ | Milk & Mocha Style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Indie Flower', cursive;
+            background: linear-gradient(135deg, #ffcfe0, #ff9ec0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff6b9d' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E"), auto;
+        }
+
+        .scene {
+            width: 100%;
+            max-width: 600px;
+            min-height: 500px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(255, 105, 180, 0.3);
+            border: 5px solid #ffebf3;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .scene.active {
+            display: block;
+            opacity: 1;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(45deg, #ffe4ec, #ffd1dc);
+        }
+
+        .sticker {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            filter: drop-shadow(0 5px 15px rgba(255, 105, 180, 0.2));
+            transition: transform 0.3s ease;
+        }
+
+        .sticker:hover {
+            transform: scale(1.1);
+        }
+
+        .sticker.top-left {
+            top: -20px;
+            left: -20px;
+        }
+
+        .sticker.top-right {
+            top: -20px;
+            right: -20px;
+            transform: scaleX(-1);
+        }
+
+        .heart-particle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff6b9d' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+            opacity: 0.6;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .title-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            text-align: center;
+            color: #ff6b9d;
+            margin: 40px 0 60px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 3px 3px 0px rgba(255, 255, 255, 0.8);
+            animation: gentlePulse 2s infinite ease-in-out;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .button {
+            padding: 20px 50px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Indie Flower', cursive;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .button.yes {
+            background: linear-gradient(45deg, #ff6b9d, #ff8fab);
+            color: white;
+        }
+
+        .button.no {
+            background: linear-gradient(45deg, #cccccc, #aaaaaa);
+            color: #666;
+            position: relative;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #ff6b9d;
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            opacity: 0;
+        }
+
+        .heart-balloon {
+            position: absolute;
+            width: 40px;
+            height: 60px;
+            background: #ff6b9d;
+            border-radius: 50%;
+            bottom: -100px;
+            animation: floatUp 15s linear infinite;
+        }
+
+        .heart-balloon:before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background: #ff6b9d;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .chibi-character {
+            position: absolute;
+            bottom: 50px;
+            right: 50px;
+            width: 100px;
+            height: 100px;
+            background: #ffe4ec;
+            border-radius: 50%;
+            animation: blink 3s infinite;
+        }
+
+        .chibi-character:before,
+        .chibi-character:after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            top: 25px;
+        }
+
+        .chibi-character:before { left: 15px; }
+        .chibi-character:after { right: 15px; }
+
+        .heart-rain {
+            position: absolute;
+            top: -50px;
+            width: 20px;
+            height: 20px;
+            background: #ff6b9d;
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            animation: fall 5s linear infinite;
+        }
+
+        .final-hearts {
+            font-size: 4rem;
+            text-align: center;
+            margin-top: 40px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); bottom: -100px; }
+            100% { transform: translateY(-100vh) rotate(360deg); bottom: 100vh; }
+        }
+
+        @keyframes blink {
+            0%, 45%, 55%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.1); }
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.05); }
+        }
+
+        .typing {
+            overflow: hidden;
+            border-right: 3px solid #ff6b9d;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #ff6b9d }
+        }
+
+        .hug-animation {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: hug 2s ease-in-out;
+        }
+
+        @keyframes hug {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="scene active" id="scene1">
+        <div class="background"></div>
+        <div class="sticker top-left">🐻</div>
+        <div class="sticker top-right">🐻</div>
+        <div class="title-text">Will you be my Valentine? 💕</div>
+        <div class="button-container">
+            <button class="button yes" onclick="showScene(2)">💖 YES</button>
+            <button class="button no" id="noBtn1">💔 NO</button>
+        </div>
+    </div>
+
+    <div class="scene" id="scene2">
+        <div class="background"></div>
+        <div class="title-text typing">I knew you would say YES 🥰</div>
+        <div class="hug-animation">🐻🤍🐻</div>
+    </div>
+
+    <div class="scene" id="scene3">
+        <div class="background"></div>
+        <div class="title-text">Thank you, kitty, for accepting me 💕</div>
+    </div>
+
+    <div class="scene" id="scene4">
+        <div class="background"></div>
+        <div class="chibi-character"></div>
+        <div class="title-text">Will you be my first love? 💗</div>
+        <div class="button-container">
+            <button class="button yes" id="yesBtn2">💞 YES</button>
+            <button class="button no" id="noBtn2">💔 NO</button>
+        </div>
+    </div>
+
+    <div class="scene" id="scene5">
+        <div class="background"></div>
+        <div class="title-text">Thank you for finally accepting me, kitty ❤️</div>
+        <div class="final-hearts">I love you 💖✨</div>
+        <div class="hug-animation">🐻❤️🐻</div>
+    </div>
+
+    <script>
+        // Generate heart particles
+        function createHeartParticles(sceneId, count = 15) {
+            const scene = document.getElementById(sceneId);
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                heart.style.transform = `scale(${0.5 + Math.random() * 0.5})`;
+                scene.appendChild(heart);
+            }
+        }
+
+        // Generate confetti
+        function createConfetti(sceneId, count = 50) {
+            const scene = document.getElementById(sceneId);
+            for (let i = 0; i < count; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = Math.random() * 100 + '%';
+                confetti.style.background = `hsl(${Math.random() * 360}, 100%, 70%)`;
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                scene.appendChild(confetti);
+                
+                // Animate confetti
+                setTimeout(() => {
+                    confetti.style.transition = 'all 1s ease';
+                    confetti.style.opacity = '1';
+                    confetti.style.transform = `translate(${Math.random() * 200 - 100}px, ${Math.random() * 200 - 100}px) rotate(${Math.random() * 720}deg)`;
+                    
+                    setTimeout(() => {
+                        confetti.style.opacity = '0';
+                    }, 500);
+                }, i * 50);
+            }
+        }
+
+        // Generate heart balloons
+        function createHeartBalloons(sceneId, count = 10) {
+            const scene = document.getElementById(sceneId);
+            for (let i = 0; i < count; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'heart-balloon';
+                balloon.style.left = Math.random() * 100 + '%';
+                balloon.style.animationDelay = Math.random() * 5 + 's';
+                balloon.style.background = `hsl(${330 + Math.random() * 30}, 100%, ${70 + Math.random() * 20}%)`;
+                scene.appendChild(balloon);
+            }
+        }
+
+        // Generate heart rain
+        function createHeartRain(sceneId, count = 50) {
+            const scene = document.getElementById(sceneId);
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-rain';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.background = `hsl(${330 + Math.random() * 30}, 100%, ${60 + Math.random() * 30}%)`;
+                heart.style.fontSize = `${20 + Math.random() * 30}px`;
+                scene.appendChild(heart);
+            }
+        }
+
+        // Scene navigation
+        function showScene(sceneNumber) {
+            // Hide all scenes
+            document.querySelectorAll('.scene').forEach(scene => {
+                scene.classList.remove('active');
+            });
+            
+            // Show target scene
+            const targetScene = document.getElementById(`scene${sceneNumber}`);
+            targetScene.classList.add('active');
+            
+            // Add effects based on scene
+            switch(sceneNumber) {
+                case 2:
+                    setTimeout(() => createConfetti('scene2'), 1000);
+                    setTimeout(() => showScene(3), 3500);
+                    break;
+                case 3:
+                    createHeartBalloons('scene3');
+                    setTimeout(() => showScene(4), 4000);
+                    break;
+                case 5:
+                    createHeartRain('scene5');
+                    setTimeout(() => createConfetti('scene5'), 1000);
+                    break;
+            }
+        }
+
+        // Initialize particles for all scenes
+        document.addEventListener('DOMContentLoaded', () => {
+            // Create particles for scene 1
+            createHeartParticles('scene1', 20);
+            
+            // Create particles for scene 4
+            createHeartParticles('scene4', 25);
+            
+            // Setup NO button interactions
+            const noBtn1 = document.getElementById('noBtn1');
+            const noBtn2 = document.getElementById('noBtn2');
+            const yesBtn2 = document.getElementById('yesBtn2');
+            
+            noBtn1.addEventListener('mouseover', () => {
+                const x = Math.random() * 200 - 100;
+                const y = Math.random() * 200 - 100;
+                noBtn1.style.transform = `translate(${x}px, ${y}px)`;
+                
+                // Add giggle effect
+                createConfetti('scene1', 5);
+            });
+            
+            noBtn2.addEventListener('mouseover', () => {
+                const x = Math.random() * 200 - 100;
+                const y = Math.random() * 200 - 100;
+                noBtn2.style.transform = `translate(${x}px, ${y}px)`;
+                
+                // Add giggle effect
+                createConfetti('scene4', 5);
+            });
+            
+            yesBtn2.addEventListener('mouseover', () => {
+                yesBtn2.style.transform = 'scale(1.2)';
+                yesBtn2.style.boxShadow = '0 0 30px rgba(255, 107, 157, 0.5)';
+            });
+            
+            yesBtn2.addEventListener('mouseout', () => {
+                yesBtn2.style.transform = 'scale(1)';
+                yesBtn2.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.1)';
+            });
+            
+            yesBtn2.addEventListener('click', () => {
+                showScene(5);
+            });
+        });
+
+        // Add background music (optional)
+        function addBackgroundMusic() {
+            const audio = new Audio('data:audio/mpeg;base64,SUQzBAAAAAABEVRYWFgAAAAtAAADY29tbWVudABCaWdTb3VuZEJhbmsuY29tIC8gTGFTb25vdGhlcXVlLm9yZwBURU5DAAAAHQAAA1N3aXRjaCBQbHVzIMKpIE5DSCBTb2Z0d2FyZQBUSVQyAAAABgAAAzIyMzUAVFNTRQAAAA8AAANMYXZmNTcuODMuMTAwAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV');
+            audio.loop = true;
+            audio.volume = 0.3;
+            // Uncomment to auto-play music (with user interaction required)
+            // document.addEventListener('click', () => audio.play(), { once: true });
+        }
+
+        // Call music function
+        addBackgroundMusic();
+    </script>
+</body>
+</html>
